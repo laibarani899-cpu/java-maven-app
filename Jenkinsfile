@@ -1,22 +1,34 @@
-pipeline {
-  agent any
-  stages {
-    stage('Build') {
-      steps { echo 'building the application...' }
-    }
-    stage('Test') {
-      steps { echo 'testing the application...' }
-      error("Forcing failure in test stage") // Triggers failure
-    }
-  }
-    stage('Deploy') {
-      steps { echo 'deploying the application...' }
-    }
-  }
 
-post {
-  always { echo 'Pipeline finished' }
-  success { echo 'Pipeline succeeded' }
-  failure { echo 'Pipeline failed' }
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building the application...'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                error('Intentional failure for testing post action')
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying the application...'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed!'
+        }
+    }
 }
-}
+
