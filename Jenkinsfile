@@ -10,8 +10,13 @@ pipeline {
         }
 
         stage('Test') {
+            when {
+                expression {
+                    env.BRANCH_NAME == 'dev'
+                }
+            }
             steps {
-                error('Intentional failure for testing post action')
+                echo 'testing the application...'
             }
         }
 
@@ -31,4 +36,3 @@ pipeline {
         }
     }
 }
-
