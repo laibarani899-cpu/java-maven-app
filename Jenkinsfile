@@ -4,6 +4,7 @@ pipeline {
 
     environment {
         NEW_VERSION = '1.3.0'
+        Dockerhub_Credentials = credentials('Dockerhub-Credentials')
     }
 
     stages {
@@ -11,6 +12,8 @@ pipeline {
             steps {
                 echo 'building the application...'
                 echo "version: ${NEW_VERSION}"
+                echo "Docker Hub credentials ${Dockerhub_Credentials_USR}"
+                echo "Docker Hub credentials ${Dockerhub_Credentials_PSW}"
             }
         }
 
