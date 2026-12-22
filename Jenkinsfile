@@ -4,17 +4,17 @@ pipeline {
 
     stages {
         stage('Build') {
+            when {
+                expression {
+                    env.BUILD_NUMBER.toInteger() % 2 == 0
+                }
+            }
             steps {
                 echo 'building the application...'
             }
         }
 
         stage('Test') {
-            when {
-                expression {
-                    env.BRANCH_NAME == 'dev'
-                }
-            }
             steps {
                 echo 'testing the application...'
             }
