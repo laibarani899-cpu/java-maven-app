@@ -8,6 +8,7 @@ pipeline {
       steps { echo 'testing the application...' }
       error("Forcing failure in test stage") // Triggers failure
     }
+  }
     stage('Deploy') {
       steps { echo 'deploying the application...' }
     }
